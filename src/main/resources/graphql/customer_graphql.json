@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "707e4778-2aa9-478e-af54-2fd8e15289df",
+      "name": "CustomerGraphQL",
+      "items": [
+        {
+          "id": "a8750362-db59-492d-a710-dfe75cc80384",
+          "name": "getCustomer",
+          "query": "query getCustomer{\r\n  allCustomers{\r\n    id\r\n    name\r\n  }\r\n}",
+          "variables": "",
+          "headers": "",
+          "createdAt": 1795820692190,
+          "updatedAt": 1795820692190
+        },
+        {
+          "id": "bfc21c49-593c-450f-8da6-eb38c4ced6b5",
+          "name": "customerById",
+          "query": "query customerById{\r\n  customer(id:2){\r\n    name\r\n    id\r\n  }\r\n}",
+          "variables": "",
+          "headers": "",
+          "createdAt": 1795820710861,
+          "updatedAt": 1795820710861
+        },
+        {
+          "id": "8a9dd18c-c726-4556-9e83-8add1aa8efad",
+          "name": "createCustomer",
+          "query": "mutation createCustomer{\r\n  addCustomer(customer:  {\r\n     name: \"jorge\"\r\n     email: \"jorge@example\"\r\n     address: \"casa\"\r\n     products: [ {\r\n        product: 1\r\n     }]\r\n  }){\r\n    name\r\n    id\r\n    email\r\n  }\r\n}",
+          "variables": "",
+          "headers": "",
+          "createdAt": 1795820715302,
+          "updatedAt": 1795820715302
+        },
+        {
+          "id": "e7068a22-3b72-4e19-ac7f-2ca3e21a1088",
+          "name": "deleteCustomerById",
+          "query": "mutation deleteCustomerById{\r\n  deleteCustomer(id: 51)\r\n}",
+          "variables": "",
+          "headers": "",
+          "createdAt": 1795820720621,
+          "updatedAt": 1795820720621
+        }
+      ],
+      "createdAt": 1795820692190,
+      "updatedAt": 1795820720621
+    }
+  ]
+}

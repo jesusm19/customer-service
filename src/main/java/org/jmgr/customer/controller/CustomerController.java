@@ -49,16 +49,15 @@ public class CustomerController {
     @POST
     @Blocking
     public Response add(Customer customer) {
-        customerService.createCustomer(customer);
-        return Response.ok().build();
+        Customer createdCustomer = customerService.createCustomer(customer);
+        return Response.status(Response.Status.CREATED).entity(createdCustomer).build();
     }
 
     @DELETE
     @Path("/{Id}")
     @Blocking
     public Response delete(@PathParam("Id") Long id) {
-        customerService.deleteCustomer(id);
-        return Response.ok().build();
+        return Response.ok(customerService.deleteCustomer(id)).build();
     }
     @PUT
     @Blocking

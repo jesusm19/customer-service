@@ -8,7 +8,6 @@ import org.jmgr.customer.entity.Product;
 import org.jmgr.customer.repository.CustomerRepository;
 
 import tools.jackson.core.JacksonException;
-import io.smallrye.common.annotation.Blocking;
 import io.smallrye.mutiny.Uni;
 import io.vertx.core.json.JsonArray;
 import io.vertx.ext.web.client.WebClientOptions;
@@ -52,13 +51,17 @@ public class CustomerService {
         return customerRespository.findCustomerById(Id);
     }
 
-    public void createCustomer(Customer customer) {
-        customerRespository.createCustomer(customer);
+    public Customer createCustomer(Customer customer) {
+        return customerRespository.createCustomer(customer);
     }
 
-    public void deleteCustomer(Long Id) {
+    public boolean deleteCustomer(Long Id) {
         Customer customer = customerRespository.findCustomerById(Id);
-         customerRespository.deleteCustomer(customer);
+        if (customer == null) {
+            return false;
+        }
+
+        return customerRespository.deleteCustomer(customer);
     }
 
     public void updateCustomer(Customer customer) {

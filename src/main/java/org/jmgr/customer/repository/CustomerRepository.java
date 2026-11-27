@@ -16,13 +16,19 @@ public class CustomerRepository {
     EntityManager entityManager;
 
     @Transactional
-    public void createCustomer(Customer customer){
+    public Customer createCustomer(Customer customer){
         entityManager.persist(customer);
+        return customer;
     }
 
     @Transactional
-    public void deleteCustomer(Customer customer){
+    public boolean deleteCustomer(Customer customer){
+        if (customer == null) {
+            return false;
+        }
+
         entityManager.remove(entityManager.contains(customer) ? customer : entityManager.merge(customer));
+        return true;
     }
 
     @Transactional
